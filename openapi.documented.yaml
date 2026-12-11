@@ -7687,7 +7687,7 @@ components:
         default: 30
   headers:
     RateLimitLimit:
-      description: Number of API requests and SMTP messages the organization can send per one-second window, across all its API keys.
+      description: Number of API requests and SMTP messages the organization can send per one-second window, across all its API keys and connected apps.
       schema:
         type: integer
     RateLimitRemaining:
@@ -7730,7 +7730,7 @@ components:
               status: 429
               code: rate_limit_exceeded
               title: Too many requests
-              details: This organization sent more than 20 API requests and SMTP messages combined in one second, across all its API keys. Retry after the number of seconds in the retry-after header.
+              details: This organization sent more than 20 API requests and SMTP messages combined in one second, across all its API keys and connected apps. Retry after the number of seconds in the retry-after header.
   schemas:
     AgentMemory:
       type: object
@@ -8372,6 +8372,7 @@ components:
           enum:
             - api_key
             - user
+            - connected_app
         id:
           description: The id of the API key or user. Kept after it is deleted.
           type: string
