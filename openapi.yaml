@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Nuntly REST API
-  version: 2.1.0
+  version: 2.2.0
   description: Nuntly REST API definition
   termsOfService: https://nuntly.com/legal/terms-of-service
   contact:
