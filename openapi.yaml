@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Nuntly REST API
-  version: 2.0.0
+  version: 2.1.0
   description: Nuntly REST API definition
   termsOfService: https://nuntly.com/legal/terms-of-service
   contact:
@@ -22,8 +22,11 @@ tags:
   - name: Agents
     description: Read and write persistent state for an AI agent, optionally scoped to a specific inbox or thread.
   - name: Broadcasts
+    description: Create a broadcast for a segment or a topic, schedule it, and send it to your contacts.
   - name: Contact Properties
+    description: Define the custom properties a contact can carry, with their type and default value.
   - name: Contacts
+    description: Manage the people you send broadcasts to, with their email address and custom properties.
   - name: Domains
     description: Add and verify sending and receiving domains. Manage DKIM records, SPF configuration, and enable inbound email routing.
   - name: Emails
@@ -37,12 +40,17 @@ tags:
   - name: Organizations
     description: Manage your organization profile, team members, and account-level settings.
   - name: Segment memberships
+    description: Add contacts to a segment, list its members, and remove them.
   - name: Segments
+    description: Group contacts into segments to choose who receives a broadcast.
   - name: Templates
+    description: Write email templates, publish versions, and read the rendered content of a version.
   - name: Threads
     description: Browse email conversations grouped by subject. Mark threads as read or spam, and assign them to an agent.
   - name: Topic memberships
+    description: Read and change the topics a contact is subscribed to.
   - name: Topics
+    description: Define the topics contacts subscribe to, so a broadcast reaches only the contacts who opted in.
   - name: Webhooks
     description: Register HTTP endpoints to receive real-time delivery events such as bounces, opens, and clicks.
   - name: Webhooks Events
@@ -77,6 +85,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -87,6 +102,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -114,6 +131,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -124,6 +148,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -145,6 +171,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -155,6 +188,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -173,6 +208,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -189,6 +231,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -212,6 +256,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -222,6 +273,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -244,6 +297,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -254,6 +314,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -281,6 +343,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -291,6 +360,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -300,7 +371,7 @@ paths:
   /broadcasts:
     post:
       summary: Create Broadcast
-      description: Create a broadcast for your contacts.
+      description: "Creates a draft broadcast to email your contacts: pick a sender on a verified domain, a template, a subject and an audience. Nothing is sent yet."
       operationId: create-broadcast
       tags:
         - Broadcasts
@@ -321,6 +392,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -331,6 +409,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -339,7 +419,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Broadcasts
-      description: List the organization broadcasts.
+      description: Lists your broadcasts, newest first, to follow what is still a draft, what is scheduled, what is sending and what has already been sent.
       operationId: list-broadcasts
       tags:
         - Broadcasts
@@ -349,6 +429,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -365,6 +452,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -374,7 +463,7 @@ paths:
   /broadcasts/{broadcastId}:
     delete:
       summary: Delete Broadcast
-      description: Delete a draft, scheduled, or failed broadcast.
+      description: Deletes a draft, scheduled or failed broadcast. A broadcast that is sending or already sent stays in your history and cannot be deleted.
       operationId: delete-broadcast
       tags:
         - Broadcasts
@@ -387,6 +476,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -397,6 +493,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -405,7 +503,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Broadcast
-      description: Retrieve a broadcast and its status.
+      description: "Retrieves a broadcast to check where it stands: its status and since when, its sender, subject, template, audience and personalization values."
       operationId: retrieve-broadcast
       tags:
         - Broadcasts
@@ -418,6 +516,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -428,6 +533,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -436,7 +543,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Broadcast
-      description: Edit a draft or scheduled broadcast.
+      description: Changes the sender, name, subject, template, audience or personalization of a draft or scheduled broadcast, or moves a scheduled one back to draft.
       operationId: update-broadcast
       tags:
         - Broadcasts
@@ -454,6 +561,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -464,6 +578,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -473,7 +589,7 @@ paths:
   /broadcasts/{broadcastId}/recipients:
     get:
       summary: List Recipients
-      description: List the recipients of a broadcast.
+      description: Lists who a broadcast was sent to and what happened to each message, newest first, so you can follow delivery once the broadcast goes out.
       operationId: list-broadcast-recipients
       tags:
         - Broadcasts
@@ -488,6 +604,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -504,6 +627,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -513,7 +638,7 @@ paths:
   /broadcasts/{broadcastId}/send:
     post:
       summary: Send Broadcast
-      description: Send a broadcast now or schedule it.
+      description: Sends a broadcast to its audience right away, or schedules it for a later date. The request returns as soon as the send is accepted.
       operationId: send-broadcast
       tags:
         - Broadcasts
@@ -539,6 +664,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -549,6 +681,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -558,7 +692,7 @@ paths:
   /contact-properties:
     post:
       summary: Create Contact Property
-      description: Create a contact property.
+      description: Creates a contact property, such as a plan or a first name, to store on your contacts and use in your templates. Its name and type are final.
       operationId: create-contact-property
       tags:
         - Contact Properties
@@ -570,6 +704,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -580,6 +721,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -588,7 +731,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Contact Properties
-      description: List the organization contact properties.
+      description: "Lists the contact properties of your organization: the fields you store on each contact to personalize your broadcasts, newest first."
       operationId: list-contact-properties
       tags:
         - Contact Properties
@@ -598,6 +741,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -614,6 +764,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -623,7 +775,7 @@ paths:
   /contact-properties/{contactPropertyId}:
     delete:
       summary: Delete Contact Property
-      description: Delete a contact property.
+      description: Deletes a contact property you no longer use. Refused while a contact still has a value for it, so clear those values from your contacts first.
       operationId: delete-contact-property
       tags:
         - Contact Properties
@@ -636,6 +788,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -646,6 +805,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -654,7 +815,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Contact Property
-      description: Retrieve one contact property.
+      description: Retrieves a contact property with its name, its type, its description and the default value that new contacts get when they do not set it.
       operationId: retrieve-contact-property
       tags:
         - Contact Properties
@@ -667,6 +828,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -677,6 +845,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -685,7 +855,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Contact Property
-      description: Update a contact property.
+      description: Changes the description or the default value of a contact property. Its name and its type are set when you create it and cannot change.
       operationId: update-contact-property
       tags:
         - Contact Properties
@@ -703,6 +873,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -713,6 +890,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -722,7 +901,7 @@ paths:
   /contacts:
     post:
       summary: Create Contact
-      description: Create a contact.
+      description: Adds a contact to your audience from an email address, with optional property values to personalize your broadcasts. Each address is unique.
       operationId: create-contact
       tags:
         - Contacts
@@ -734,6 +913,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -744,6 +930,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -752,7 +940,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Contacts
-      description: List the organization contacts.
+      description: Lists the contacts of your organization, newest first, with their email address and dates. Retrieve a contact to read its property values.
       operationId: list-contacts
       tags:
         - Contacts
@@ -762,6 +950,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -778,6 +973,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -787,7 +984,7 @@ paths:
   /contacts/{contactId}:
     delete:
       summary: Delete Contact
-      description: Delete a contact.
+      description: Removes a contact from your audience for good. Past broadcasts keep its address in their recipient list until your retention window ends.
       operationId: delete-contact
       tags:
         - Contacts
@@ -800,6 +997,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -810,6 +1014,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -818,7 +1024,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Contact
-      description: Retrieve one contact.
+      description: Retrieves a contact with its email address, the dates it was added and last changed, and the property values used to personalize your broadcasts.
       operationId: retrieve-contact
       tags:
         - Contacts
@@ -831,6 +1037,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -841,6 +1054,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -849,7 +1064,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Contact
-      description: Update a contact's properties.
+      description: Changes the property values of a contact, or removes one with a null value. The email address of a contact cannot change after it is added.
       operationId: update-contact
       tags:
         - Contacts
@@ -867,6 +1082,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -877,6 +1099,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -886,7 +1110,7 @@ paths:
   /contacts/{contactId}/segments:
     get:
       summary: List Contact Segments
-      description: List a contact's segments.
+      description: Lists every segment a contact belongs to, with the date it was added to each one, to see which segment broadcasts can reach the contact.
       operationId: list-contact-segments
       tags:
         - Segment memberships
@@ -899,6 +1123,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -909,6 +1140,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -918,7 +1151,7 @@ paths:
   /contacts/{contactId}/segments/{segmentId}:
     post:
       summary: Add Contact Segment Membership
-      description: Add a contact to a segment. Idempotent.
+      description: Adds a contact to a segment so the broadcasts sent to that segment reach it. Adding a contact that is already a member changes nothing.
       operationId: add-contact-segment
       tags:
         - Segment memberships
@@ -938,6 +1171,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -948,6 +1188,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -956,7 +1198,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     delete:
       summary: Remove Contact Segment Membership
-      description: Remove a contact from a segment.
+      description: Removes a contact from a segment, so the broadcasts sent to that segment no longer reach it. The contact and the segment are both kept.
       operationId: remove-contact-segment
       tags:
         - Segment memberships
@@ -975,6 +1217,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -985,6 +1234,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -993,7 +1244,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Check Contact Segment Membership
-      description: Check if a contact is in a segment.
+      description: Checks whether a contact belongs to a segment. Returns the date the contact was added, or a not found error when it is not a member.
       operationId: retrieve-contact-segment
       tags:
         - Segment memberships
@@ -1013,6 +1264,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1023,6 +1281,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1032,7 +1292,7 @@ paths:
   /contacts/{contactId}/topics:
     get:
       summary: List Contact Topic Memberships
-      description: List a contact's subscription state per topic.
+      description: Lists every topic of your organization with whether a contact is subscribed to it, so you can show or manage its email preferences.
       operationId: list-contact-topics
       tags:
         - Topic memberships
@@ -1045,6 +1305,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1055,6 +1322,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1064,7 +1333,7 @@ paths:
   /contacts/{contactId}/topics/{topicId}:
     put:
       summary: Set Contact Topic Membership
-      description: Subscribe or unsubscribe a contact from a topic.
+      description: Subscribes a contact to a topic, or unsubscribes it. Broadcasts sent under a topic skip the contacts who unsubscribed from that topic.
       operationId: update-contact-topic
       tags:
         - Topic memberships
@@ -1089,6 +1358,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1099,6 +1375,141 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          description: An error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /contacts/imports:
+    post:
+      summary: Create Contact Import
+      description: Starts a contact import from a CSV file and returns where to upload it. Post the upload form fields, then the file of up to 20 MB, before the link expires.
+      operationId: create-contact-import
+      tags:
+        - Contacts
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          description: Unique key to ensure the request is processed at most once. UUIDv4 recommended.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContactImportRequest"
+      responses:
+        "201":
+          description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CreateContactImportResponse"
+                required:
+                  - data
+                additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          description: An error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      summary: List Contact Imports
+      description: Lists your contact imports, most recent first, with the status, the file and how many rows were added, updated, skipped or failed in each.
+      operationId: list-contact-imports
+      tags:
+        - Contacts
+      parameters:
+        - $ref: "#/components/parameters/CursorParam"
+        - $ref: "#/components/parameters/LimitParam"
+      responses:
+        "200":
+          description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ContactImportsResponseItem"
+                  nextCursor:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - data
+                additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          description: An error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /contacts/imports/{importId}:
+    get:
+      summary: Retrieve Contact Import
+      description: "Retrieves a contact import to follow its progress: its status, its file, and how many rows were added, updated, skipped or failed."
+      operationId: retrieve-contact-import
+      tags:
+        - Contacts
+      parameters:
+        - name: importId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/ContactImportResponse"
+                required:
+                  - data
+                additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1120,6 +1531,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1130,6 +1548,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1148,6 +1568,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1164,6 +1591,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1187,6 +1616,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1197,6 +1633,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1219,6 +1657,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1229,6 +1674,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1256,6 +1703,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1266,6 +1720,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1285,6 +1741,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1301,6 +1764,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1330,6 +1795,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1340,6 +1812,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1363,6 +1837,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1373,6 +1854,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1395,6 +1878,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1405,6 +1895,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1427,6 +1919,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1437,6 +1936,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1459,6 +1960,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1469,6 +1977,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1499,6 +2009,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1509,6 +2026,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1531,6 +2050,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1541,6 +2067,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1557,6 +2085,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1567,6 +2102,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1597,6 +2134,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1607,6 +2151,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1630,6 +2176,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1646,6 +2199,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1668,6 +2223,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1678,6 +2240,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1699,6 +2263,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1709,6 +2280,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1735,6 +2308,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1745,6 +2325,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1780,6 +2362,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1790,6 +2379,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1819,6 +2410,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1835,6 +2433,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1864,6 +2464,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1880,6 +2487,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1903,6 +2512,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1913,6 +2529,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1939,6 +2557,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1949,6 +2574,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -1971,6 +2598,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -1981,6 +2615,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2008,6 +2644,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2018,6 +2661,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2051,6 +2696,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2061,6 +2713,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2097,6 +2751,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2107,6 +2768,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2143,6 +2806,13 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2153,6 +2823,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2174,6 +2846,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2184,6 +2863,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2202,6 +2883,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2218,6 +2906,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2240,6 +2930,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2250,6 +2947,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2271,6 +2970,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2281,6 +2987,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2307,6 +3015,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2317,6 +3032,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2341,6 +3058,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2357,6 +3081,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2376,6 +3102,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2392,6 +3125,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2415,6 +3150,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2425,6 +3167,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2447,6 +3191,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2457,6 +3208,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2466,7 +3219,7 @@ paths:
   /segments:
     post:
       summary: Create Segment
-      description: Create an organization-level static segment.
+      description: Creates a segment, a named group of contacts such as beta users or VIP customers. Add contacts to it, then send a broadcast to that group only.
       operationId: create-segment
       tags:
         - Segments
@@ -2478,6 +3231,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2488,6 +3248,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2496,7 +3258,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Segments
-      description: List the organization segments.
+      description: Lists the segments of your organization, newest first. A segment lets a broadcast reach one group of contacts instead of your whole audience.
       operationId: list-segments
       tags:
         - Segments
@@ -2506,6 +3268,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2522,6 +3291,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2531,7 +3302,7 @@ paths:
   /segments/{segmentId}:
     delete:
       summary: Delete Segment
-      description: Delete a segment.
+      description: Deletes a segment and empties it, without deleting its contacts. Refused until every broadcast that targets the segment is sent or failed.
       operationId: delete-segment
       tags:
         - Segments
@@ -2544,6 +3315,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2554,6 +3332,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2562,7 +3342,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Segment
-      description: Retrieve one segment.
+      description: Retrieves a segment with its name and the dates it was created and last changed. List its members to see which contacts a broadcast would reach.
       operationId: retrieve-segment
       tags:
         - Segments
@@ -2575,6 +3355,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2585,6 +3372,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2593,7 +3382,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Segment
-      description: Rename a segment.
+      description: Renames a segment. Each segment name is unique in your organization, so a name already used by another segment is refused. Its members are kept.
       operationId: update-segment
       tags:
         - Segments
@@ -2611,6 +3400,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2621,6 +3417,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2630,7 +3428,7 @@ paths:
   /segments/{segmentId}/members:
     get:
       summary: List Segment Members
-      description: List the members of a segment.
+      description: Lists the contacts in a segment, most recently added first. These are the contacts a broadcast sent to this segment will reach.
       operationId: list-segment-members
       tags:
         - Segment memberships
@@ -2645,6 +3443,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2661,6 +3466,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2670,7 +3477,7 @@ paths:
   /templates:
     post:
       summary: Create Template
-      description: Create a template.
+      description: Creates a template for a broadcast or a transactional email, with a name and an optional alias. Write its content as versions, then publish one.
       operationId: create-template
       tags:
         - Templates
@@ -2682,6 +3489,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2692,6 +3506,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2700,7 +3516,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Templates
-      description: List the organization templates.
+      description: Lists the templates of your organization, newest first, with their name, type, alias and whether a version has been published yet.
       operationId: list-templates
       tags:
         - Templates
@@ -2710,6 +3526,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2726,6 +3549,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2735,7 +3560,7 @@ paths:
   /templates/{templateId}:
     delete:
       summary: Delete Template
-      description: Delete a template and its versions.
+      description: Deletes a template and all its versions. Refused once any broadcast, sent ones included, uses the template or one of its versions.
       operationId: delete-template
       tags:
         - Templates
@@ -2748,6 +3573,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2758,6 +3590,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2766,7 +3600,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Template
-      description: Retrieve one template.
+      description: Retrieves a template with its name, its type, broadcast or transactional, its optional alias, and whether a version has been published yet.
       operationId: retrieve-template
       tags:
         - Templates
@@ -2779,6 +3613,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2789,6 +3630,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2797,7 +3640,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Template
-      description: Rename a template.
+      description: Renames a template, or sets, changes or removes the alias you use to send it. An alias already used by another template is refused.
       operationId: update-template
       tags:
         - Templates
@@ -2815,6 +3658,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2825,6 +3675,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2834,7 +3686,7 @@ paths:
   /templates/{templateId}/versions:
     post:
       summary: Create Template Version
-      description: Create a draft version of a template.
+      description: "Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready."
       operationId: create-template-version
       tags:
         - Templates
@@ -2853,6 +3705,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2863,6 +3722,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2871,7 +3732,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Template Versions
-      description: List the versions of a template.
+      description: Lists the versions of a template, newest first, to compare drafts with the published version and see when each one was published.
       operationId: list-template-versions
       tags:
         - Templates
@@ -2886,6 +3747,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2902,6 +3770,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2911,7 +3781,7 @@ paths:
   /templates/{templateId}/versions/{versionId}:
     get:
       summary: Retrieve Template Version
-      description: Retrieve one content version.
+      description: Retrieves a template version with its subject, its status, its variables and the date it was published. Download its HTML and text separately.
       operationId: retrieve-template-version
       tags:
         - Templates
@@ -2930,6 +3800,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2940,6 +3817,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2949,7 +3828,7 @@ paths:
   /templates/{templateId}/versions/{versionId}/content:
     get:
       summary: Retrieve Template Version Content
-      description: Get download links for a version's HTML and text.
+      description: Gives temporary links to download the HTML and text content of a template version, with the time each link expires or why it is missing.
       operationId: retrieve-template-version-content
       tags:
         - Templates
@@ -2967,6 +3846,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -2977,6 +3863,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -2986,7 +3874,7 @@ paths:
   /templates/{templateId}/versions/{versionId}/publish:
     patch:
       summary: Publish Template Version
-      description: Publish a draft template version.
+      description: Publishes a draft version so new broadcasts and new sends of the template use it. Its content is checked first, and a version that fails is refused.
       operationId: publish-template-version
       tags:
         - Templates
@@ -3004,6 +3892,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3014,6 +3909,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3044,6 +3941,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3054,6 +3958,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3080,6 +3986,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3090,6 +4003,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3114,6 +4029,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3130,6 +4052,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3139,7 +4063,7 @@ paths:
   /topics:
     post:
       summary: Create Topic
-      description: Create a topic.
+      description: Creates a topic, such as a newsletter or product updates, that contacts can unsubscribe from without leaving your other emails. All start subscribed.
       operationId: create-topic
       tags:
         - Topics
@@ -3151,6 +4075,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3161,6 +4092,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3169,7 +4102,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: List Topics
-      description: List the organization topics.
+      description: Lists your topics, newest first. Topics let contacts unsubscribe from one kind of email, such as a newsletter, and keep getting the others.
       operationId: list-topics
       tags:
         - Topics
@@ -3179,6 +4112,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3195,6 +4135,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3204,7 +4146,7 @@ paths:
   /topics/{topicId}:
     delete:
       summary: Delete Topic
-      description: Delete a topic.
+      description: Deletes a topic. Refused while a contact is unsubscribed from it, or until every broadcast that uses the topic is sent or failed.
       operationId: delete-topic
       tags:
         - Topics
@@ -3217,6 +4159,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3227,6 +4176,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3235,7 +4186,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     get:
       summary: Retrieve Topic
-      description: Retrieve one topic.
+      description: Retrieves a topic with its name and the dates it was created and last changed. List its memberships to see who unsubscribed from it.
       operationId: retrieve-topic
       tags:
         - Topics
@@ -3248,6 +4199,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3258,6 +4216,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3266,7 +4226,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     patch:
       summary: Update Topic
-      description: Rename a topic.
+      description: Renames a topic. Each topic name is unique in your organization, so a name already used by another topic is refused. Subscriptions are kept.
       operationId: update-topic
       tags:
         - Topics
@@ -3284,6 +4244,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3294,6 +4261,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3303,7 +4272,7 @@ paths:
   /topics/{topicId}/memberships:
     get:
       summary: List Topic Memberships
-      description: List a topic's explicit membership records only. A contact without one is subscribed by default.
+      description: Lists the contacts with a subscription state set for a topic, subscribed or unsubscribed. Every other contact is subscribed to the topic by default.
       operationId: list-topic-memberships
       tags:
         - Topic memberships
@@ -3318,6 +4287,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3334,6 +4310,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3355,6 +4333,13 @@ paths:
       responses:
         "201":
           description: Created.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3365,6 +4350,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3383,6 +4370,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3399,6 +4393,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3422,6 +4418,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3432,6 +4435,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3454,6 +4459,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3464,6 +4476,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3491,6 +4505,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3501,6 +4522,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3510,7 +4533,7 @@ paths:
   /webhooks/{id}/events/{eventId}/deliveries:
     get:
       summary: List Webhook Event Deliveries
-      description: Lists the delivery attempts of a webhook event to an endpoint, with the status, HTTP response code, response data, and delivery time of each attempt.
+      description: Lists the delivery attempts of a webhook event to an endpoint, with the status, code (HTTP status or a reason such as `dns_error`) and response of each.
       operationId: list-webhook-event-deliveries
       tags:
         - Webhooks Events
@@ -3528,6 +4551,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3538,6 +4568,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3565,6 +4597,15 @@ paths:
       responses:
         "202":
           description: Request accepted.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3584,6 +4625,13 @@ paths:
       responses:
         "200":
           description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
           content:
             application/json:
               schema:
@@ -3600,6 +4648,8 @@ paths:
                 required:
                   - data
                 additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
         "500":
           description: An error response
           content:
@@ -3632,7 +4682,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: API Key (format ntly_...)
-      description: Use an API key from https://nuntly.com/api-keys. Required on every endpoint.
+      description: Use an API key created in the dashboard, see https://nuntly.com/docs/guides/api-keys. Required on every endpoint.
   parameters:
     CursorParam:
       name: cursor
@@ -3649,6 +4699,52 @@ components:
         minimum: 1
         maximum: 30
         default: 30
+  headers:
+    RateLimitLimit:
+      description: Number of API requests and SMTP messages the organization can send per one-second window, across all its API keys.
+      schema:
+        type: integer
+    RateLimitRemaining:
+      description: Number of API requests and SMTP messages the organization can still send in the current window.
+      schema:
+        type: integer
+    RateLimitReset:
+      description: Number of seconds until the current window ends.
+      schema:
+        type: integer
+    RetryAfter:
+      description: Number of seconds to wait before retrying the request.
+      schema:
+        type: integer
+    XShouldRetry:
+      description: Always true, the request can be retried after the retry-after delay.
+      schema:
+        type: string
+        const: 'true'
+  responses:
+    RateLimitExceeded:
+      description: The organization exceeded its rate limit.
+      headers:
+        ratelimit-limit:
+          $ref: "#/components/headers/RateLimitLimit"
+        ratelimit-remaining:
+          $ref: "#/components/headers/RateLimitRemaining"
+        ratelimit-reset:
+          $ref: "#/components/headers/RateLimitReset"
+        retry-after:
+          $ref: "#/components/headers/RetryAfter"
+        x-should-retry:
+          $ref: "#/components/headers/XShouldRetry"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              status: 429
+              code: rate_limit_exceeded
+              title: Too many requests
+              details: This organization sent more than 20 API requests and SMTP messages combined in one second, across all its API keys. Retry after the number of seconds in the retry-after header.
   schemas:
     AgentMemory:
       type: object
@@ -3672,11 +4768,13 @@ components:
           type:
             - string
             - "null"
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type:
             - string
             - "null"
+          format: date-time
         agentId:
           description: The agent identifier.
           type: string
@@ -3783,6 +4881,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     ApiKeysResponseItem:
       type: object
       required:
@@ -3810,6 +4909,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     Attachment:
       type: object
       required:
@@ -3910,6 +5010,7 @@ components:
                 type: string
         bouncedAt:
           type: string
+          format: date-time
         feedbackId:
           type: string
         reportingMta:
@@ -3942,6 +5043,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     BroadcastResponse:
       type: object
       required:
@@ -3991,6 +5093,7 @@ components:
         statusAt:
           description: Date at which the broadcast reached its current state.
           type: string
+          format: date-time
         statusReason:
           description: May provide more information about the status.
           type: object
@@ -3998,9 +5101,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         variables:
           description: The stored variable values.
           type: object
@@ -4058,6 +5163,7 @@ components:
         statusAt:
           description: Date at which the broadcast reached its current state.
           type: string
+          format: date-time
         statusReason:
           description: May provide more information about the status.
           type: object
@@ -4065,9 +5171,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         variables:
           description: The stored variable values.
           type: object
@@ -4106,7 +5214,7 @@ components:
                 description: The id of the email
                 type: string
               status:
-                description: The status of the email.
+                description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
                 $ref: '#/components/schemas/EmailStatus'
               detail:
                 type: string
@@ -4119,6 +5227,7 @@ components:
       properties:
         clickedAt:
           type: string
+          format: date-time
         userAgent:
           type: string
         link:
@@ -4142,6 +5251,7 @@ components:
       properties:
         complainedAt:
           type: string
+          format: date-time
         complainedRecipients:
           type: array
           items:
@@ -4170,6 +5280,438 @@ components:
           type: string
         receivedAt:
           type: string
+          format: date-time
+    ContactImportFile:
+      type: object
+      required:
+        - receivedAt
+        - size
+        - sha256
+      properties:
+        receivedAt:
+          description: When the file was received.
+          type: string
+          format: date-time
+        size:
+          description: The size of the received file, in bytes.
+          type: number
+        sha256:
+          description: The SHA-256 of the file, in lowercase hexadecimal. Null until the whole file is read.
+          type:
+            - string
+            - "null"
+    ContactImportInitiator:
+      type: object
+      required:
+        - type
+        - id
+      properties:
+        type:
+          type: string
+          enum:
+            - api_key
+            - user
+        id:
+          description: The id of the API key or user. Kept after it is deleted.
+          type: string
+    ContactImportResponse:
+      type: object
+      required:
+        - id
+        - status
+        - failureReason
+        - onConflict
+        - format
+        - declaredFileSize
+        - columnMapping
+        - segments
+        - topics
+        - file
+        - rows
+        - unresolvedReferences
+        - initiator
+        - consentConfirmedAt
+        - processingStartedAt
+        - finishedAt
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          description: The id of the contact import.
+          type: string
+        status:
+          description: The lifecycle state of the import.
+          $ref: '#/components/schemas/ContactImportStatus'
+        failureReason:
+          description: Why the import failed.
+          oneOf:
+            - type: string
+              enum:
+                - invalid_format
+                - file_too_large
+                - processing_timeout
+            - type: "null"
+        onConflict:
+          description: "What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip)."
+          type: string
+          enum:
+            - upsert
+            - skip
+        format:
+          description: The file format.
+          type: string
+          enum:
+            - csv
+        declaredFileSize:
+          description: The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file.
+          type:
+            - number
+            - "null"
+        columnMapping:
+          description: Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored.
+          oneOf:
+            - type: object
+              additionalProperties:
+                anyOf:
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - email
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - unsubscribed
+                  - type: object
+                    required:
+                      - type
+                      - name
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - property
+                      name:
+                        type: string
+            - type: "null"
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportSegment'
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportTopic'
+        file:
+          description: The received file. Null until processing starts.
+          oneOf:
+            - $ref: '#/components/schemas/ContactImportFile'
+            - type: "null"
+        rows:
+          $ref: '#/components/schemas/ContactImportRows'
+        unresolvedReferences:
+          description: Requested segments, topics or properties that no longer existed while the import was processed. They were skipped.
+          type: array
+          items:
+            anyOf:
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - segment
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - topic
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - name
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - property
+                  name:
+                    description: The property name as requested.
+                    type: string
+        initiator:
+          description: Who created the import.
+          $ref: '#/components/schemas/ContactImportInitiator'
+        consentConfirmedAt:
+          description: When consent for the imported contacts was confirmed.
+          type:
+            - string
+            - "null"
+          format: date-time
+        processingStartedAt:
+          description: When processing started.
+          type:
+            - string
+            - "null"
+          format: date-time
+        finishedAt:
+          description: When the import reached its final state.
+          type:
+            - string
+            - "null"
+          format: date-time
+        createdAt:
+          description: Date at which the object was created (ISO 8601 format)
+          type: string
+          format: date-time
+        updatedAt:
+          description: Date at which the object was updated (ISO 8601 format)
+          type: string
+          format: date-time
+    ContactImportRows:
+      type: object
+      required:
+        - total
+        - created
+        - updated
+        - skipped
+        - failed
+      properties:
+        total:
+          description: The number of data rows. Null until the file structure is checked.
+          type:
+            - number
+            - "null"
+        created:
+          description: Rows that created a contact.
+          type: number
+        updated:
+          description: Rows that updated an existing contact.
+          type: number
+        skipped:
+          description: Rows left unchanged because the contact exists and onConflict is skip.
+          type: number
+        failed:
+          description: Rows that wrote nothing.
+          type: number
+    ContactImportSegment:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          description: The id of a segment.
+          type: string
+    ContactImportsResponseItem:
+      type: object
+      required:
+        - id
+        - status
+        - failureReason
+        - onConflict
+        - format
+        - declaredFileSize
+        - columnMapping
+        - segments
+        - topics
+        - file
+        - rows
+        - unresolvedReferences
+        - initiator
+        - consentConfirmedAt
+        - processingStartedAt
+        - finishedAt
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          description: The id of the contact import.
+          type: string
+        status:
+          description: The lifecycle state of the import.
+          $ref: '#/components/schemas/ContactImportStatus'
+        failureReason:
+          description: Why the import failed.
+          oneOf:
+            - type: string
+              enum:
+                - invalid_format
+                - file_too_large
+                - processing_timeout
+            - type: "null"
+        onConflict:
+          description: "What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip)."
+          type: string
+          enum:
+            - upsert
+            - skip
+        format:
+          description: The file format.
+          type: string
+          enum:
+            - csv
+        declaredFileSize:
+          description: The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file.
+          type:
+            - number
+            - "null"
+        columnMapping:
+          description: Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored.
+          oneOf:
+            - type: object
+              additionalProperties:
+                anyOf:
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - email
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - unsubscribed
+                  - type: object
+                    required:
+                      - type
+                      - name
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - property
+                      name:
+                        type: string
+            - type: "null"
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportSegment'
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportTopic'
+        file:
+          description: The received file. Null until processing starts.
+          oneOf:
+            - $ref: '#/components/schemas/ContactImportFile'
+            - type: "null"
+        rows:
+          $ref: '#/components/schemas/ContactImportRows'
+        unresolvedReferences:
+          description: Requested segments, topics or properties that no longer existed while the import was processed. They were skipped.
+          type: array
+          items:
+            anyOf:
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - segment
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - topic
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - name
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - property
+                  name:
+                    description: The property name as requested.
+                    type: string
+        initiator:
+          description: Who created the import.
+          $ref: '#/components/schemas/ContactImportInitiator'
+        consentConfirmedAt:
+          description: When consent for the imported contacts was confirmed.
+          type:
+            - string
+            - "null"
+          format: date-time
+        processingStartedAt:
+          description: When processing started.
+          type:
+            - string
+            - "null"
+          format: date-time
+        finishedAt:
+          description: When the import reached its final state.
+          type:
+            - string
+            - "null"
+          format: date-time
+        createdAt:
+          description: Date at which the object was created (ISO 8601 format)
+          type: string
+          format: date-time
+        updatedAt:
+          description: Date at which the object was updated (ISO 8601 format)
+          type: string
+          format: date-time
+    ContactImportStatus:
+      type: string
+      enum:
+        - awaiting_upload
+        - processing
+        - completed
+        - failed
+        - expired
+        - canceled
+    ContactImportTopic:
+      type: object
+      required:
+        - id
+        - state
+      properties:
+        id:
+          description: The id of a topic.
+          type: string
+        state:
+          description: The subscribe/unsubscribe state.
+          type: string
+          enum:
+            - subscribed
+            - unsubscribed
     ContactPropertiesResponseItem:
       type: object
       required:
@@ -4203,9 +5745,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     ContactPropertyResponse:
       type: object
       required:
@@ -4239,9 +5783,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     ContactResponse:
       type: object
       required:
@@ -4259,9 +5805,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         properties:
           description: The contact's properties, keyed by property name.
           type: object
@@ -4299,6 +5847,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     ContactSegmentsResponse:
       type: array
       items:
@@ -4315,6 +5864,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     ContactsResponseItem:
       type: object
       required:
@@ -4332,9 +5882,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     ContactTopicMembershipsResponse:
       type: array
       items:
@@ -4488,6 +6040,9 @@ components:
         subject:
           description: The subject of the e-mail
           type: string
+        template:
+          description: The id or the alias of a transactional template to send. The subject then becomes optional.
+          type: string
         text:
           description: The plaintext version of the email
           type: string
@@ -4550,7 +6105,7 @@ components:
                 description: The id of the email
                 type: string
               status:
-                description: The status of the email.
+                description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
                 $ref: '#/components/schemas/EmailStatus'
     CreateBulkFallback:
       type: object
@@ -4589,6 +6144,9 @@ components:
         subject:
           description: The subject of the e-mail
           type: string
+        template:
+          description: The id or the alias of a transactional template to send. The subject then becomes optional.
+          type: string
         text:
           description: The plaintext version of the email
           type: string
@@ -4615,6 +6173,250 @@ components:
                   - type: number
                   - type: boolean
               - type: "null"
+    CreateContactImportRequest:
+      type: object
+      properties:
+        onConflict:
+          description: "What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip). Defaults to upsert."
+          type: string
+          enum:
+            - upsert
+            - skip
+        format:
+          description: The file format. Defaults to csv.
+          type: string
+          enum:
+            - csv
+        declaredFileSize:
+          description: The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file.
+          type: number
+        columnMapping:
+          description: Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored.
+          type: object
+          additionalProperties:
+            anyOf:
+              - type: object
+                required:
+                  - type
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - email
+              - type: object
+                required:
+                  - type
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - unsubscribed
+              - type: object
+                required:
+                  - type
+                  - name
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - property
+                  name:
+                    type: string
+        segments:
+          description: Segments every imported contact is added to, at most 25. Duplicates are collapsed.
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportSegment'
+        topics:
+          description: Topic states applied to every imported contact, at most 25. Identical entries are collapsed; a topic listed with two states is refused.
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportTopic'
+    CreateContactImportResponse:
+      type: object
+      required:
+        - id
+        - status
+        - failureReason
+        - onConflict
+        - format
+        - declaredFileSize
+        - columnMapping
+        - segments
+        - topics
+        - file
+        - rows
+        - unresolvedReferences
+        - initiator
+        - consentConfirmedAt
+        - processingStartedAt
+        - finishedAt
+        - createdAt
+        - updatedAt
+        - uploadUrl
+        - uploadFormFields
+        - expiresAt
+      properties:
+        id:
+          description: The id of the contact import.
+          type: string
+        status:
+          description: The lifecycle state of the import.
+          $ref: '#/components/schemas/ContactImportStatus'
+        failureReason:
+          description: Why the import failed.
+          oneOf:
+            - type: string
+              enum:
+                - invalid_format
+                - file_too_large
+                - processing_timeout
+            - type: "null"
+        onConflict:
+          description: "What to do with a row whose address matches an existing contact: update it (upsert) or leave it unchanged (skip)."
+          type: string
+          enum:
+            - upsert
+            - skip
+        format:
+          description: The file format.
+          type: string
+          enum:
+            - csv
+        declaredFileSize:
+          description: The size of the file you will upload, in bytes, at most 20971520. The upload accepts no larger file.
+          type:
+            - number
+            - "null"
+        columnMapping:
+          description: Maps a header of the file to its target. Headers are compared after removing surrounding whitespace, letter case significant. Exactly one header maps to the email. Unmapped columns are ignored.
+          oneOf:
+            - type: object
+              additionalProperties:
+                anyOf:
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - email
+                  - type: object
+                    required:
+                      - type
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - unsubscribed
+                  - type: object
+                    required:
+                      - type
+                      - name
+                    properties:
+                      type:
+                        type: string
+                        enum:
+                          - property
+                      name:
+                        type: string
+            - type: "null"
+        segments:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportSegment'
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactImportTopic'
+        file:
+          description: The received file. Null until processing starts.
+          oneOf:
+            - $ref: '#/components/schemas/ContactImportFile'
+            - type: "null"
+        rows:
+          $ref: '#/components/schemas/ContactImportRows'
+        unresolvedReferences:
+          description: Requested segments, topics or properties that no longer existed while the import was processed. They were skipped.
+          type: array
+          items:
+            anyOf:
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - segment
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - id
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - topic
+                  id:
+                    type: string
+              - type: object
+                required:
+                  - type
+                  - name
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - property
+                  name:
+                    description: The property name as requested.
+                    type: string
+        initiator:
+          description: Who created the import.
+          $ref: '#/components/schemas/ContactImportInitiator'
+        consentConfirmedAt:
+          description: When consent for the imported contacts was confirmed.
+          type:
+            - string
+            - "null"
+          format: date-time
+        processingStartedAt:
+          description: When processing started.
+          type:
+            - string
+            - "null"
+          format: date-time
+        finishedAt:
+          description: When the import reached its final state.
+          type:
+            - string
+            - "null"
+          format: date-time
+        createdAt:
+          description: Date at which the object was created (ISO 8601 format)
+          type: string
+          format: date-time
+        updatedAt:
+          description: Date at which the object was updated (ISO 8601 format)
+          type: string
+          format: date-time
+        uploadUrl:
+          description: Where to post the file, as a multipart form.
+          type: string
+        uploadFormFields:
+          description: Form fields to post before the file, unchanged. The file must be the last field.
+          type: object
+          additionalProperties:
+            type: string
+        expiresAt:
+          description: After this time the upload is refused.
+          type: string
+          format: date-time
     CreateContactPropertyRequest:
       type: object
       required:
@@ -4678,7 +6480,6 @@ components:
       required:
         - from
         - to
-        - subject
       properties:
         from:
           description: The e-mail address of the sender
@@ -4714,6 +6515,9 @@ components:
         subject:
           description: The subject of the e-mail
           type: string
+        template:
+          description: The id or the alias of a transactional template to send. The subject then becomes optional.
+          type: string
         text:
           description: The plaintext version of the email
           type: string
@@ -4748,6 +6552,7 @@ components:
         scheduledAt:
           description: The date at which the email is scheduled to be sent
           type: string
+          format: date-time
     CreateEmailResponse:
       type: object
       required:
@@ -4758,7 +6563,7 @@ components:
           description: The id of the email
           type: string
         status:
-          description: The status of the email.
+          description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
           $ref: '#/components/schemas/EmailStatus'
     CreateInboxRequest:
       type: object
@@ -4807,6 +6612,15 @@ components:
         name:
           description: A name for the template, shown only to your team.
           type: string
+        type:
+          description: What the template is sent as.
+          type: string
+          enum:
+            - transactional
+            - broadcast
+        alias:
+          description: A unique name within the organization, usable in place of the template id.
+          type: string
     CreateTemplateVersionRequest:
       type: object
       required:
@@ -4843,7 +6657,7 @@ components:
           description: The name of the webhook
           type: string
         endpointUrl:
-          description: The endpoint URL of the webhook
+          description: The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot.
           type: string
         status:
           description: The status of the webhook.
@@ -4897,6 +6711,7 @@ components:
           type:
             - string
             - "null"
+          format: date-time
         events:
           description: The event types to subscribe to
           type: array
@@ -4908,6 +6723,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     DeleteApiKeyResponse:
       type: object
       required:
@@ -4934,7 +6750,7 @@ components:
           description: The id of the email
           type: string
         status:
-          description: The status of the email.
+          description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
           $ref: '#/components/schemas/EmailStatus'
     DeleteWebhookResponse:
       type: object
@@ -4955,6 +6771,7 @@ components:
       properties:
         delayedAt:
           type: string
+          format: date-time
         delayType:
           type: string
           enum:
@@ -4983,6 +6800,7 @@ components:
                 type: string
         deliveryStoppedAt:
           type: string
+          format: date-time
         reportingMta:
           type: string
     DeliveryDetail:
@@ -4996,6 +6814,7 @@ components:
       properties:
         deliveredAt:
           type: string
+          format: date-time
         recipients:
           type: array
           items:
@@ -5008,15 +6827,47 @@ components:
           type: string
         processingTime:
           type: number
-    DomainReceivingStatus:
-      type: string
-      enum:
-        - disabled
-        - bootstrapping
-        - pending
-        - active
-        - failed
-    DomainRecordsResponse:
+    DomainCreatedEvent:
+      title: domain.created
+      type: object
+      required:
+        - id
+        - createdAt
+        - type
+        - data
+      properties:
+        id:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        type:
+          type: string
+          enum:
+            - domain.created
+        data:
+          $ref: '#/components/schemas/DomainEventData'
+    DomainDeletedEvent:
+      title: domain.deleted
+      type: object
+      required:
+        - id
+        - createdAt
+        - type
+        - data
+      properties:
+        id:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        type:
+          type: string
+          enum:
+            - domain.deleted
+        data:
+          $ref: '#/components/schemas/DomainEventData'
+    DomainEventData:
       type: object
       required:
         - id
@@ -5034,6 +6885,7 @@ components:
         - openTracking
         - clickTracking
         - records
+        - orgId
       properties:
         id:
           description: The id of the domain
@@ -5044,6 +6896,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         status:
           description: The status for the domain
           $ref: '#/components/schemas/DomainStatus'
@@ -5055,6 +6908,7 @@ components:
         statusAt:
           description: The date of the lastest verification of this record
           type: string
+          format: date-time
         sending:
           description: Whether sending is enabled for the domain
           type: boolean
@@ -5067,12 +6921,14 @@ components:
         sendingStatusAt:
           description: The date of the latest sending status change
           type: string
+          format: date-time
         receivingStatus:
           description: The receiving status for the domain
           $ref: '#/components/schemas/DomainReceivingStatus'
         receivingStatusAt:
           description: The date of the latest receiving status change
           type: string
+          format: date-time
         openTracking:
           description: Emit an event for each recipient opens an email their email client
           type: boolean
@@ -5134,6 +6990,140 @@ components:
               statusAt:
                 description: The date of the lastest verification of this record
                 type: string
+                format: date-time
+        orgId:
+          type: string
+    DomainReceivingStatus:
+      type: string
+      enum:
+        - disabled
+        - bootstrapping
+        - pending
+        - active
+        - failed
+    DomainRecordsResponse:
+      type: object
+      required:
+        - id
+        - name
+        - createdAt
+        - status
+        - region
+        - statusAt
+        - sending
+        - receiving
+        - sendingStatus
+        - sendingStatusAt
+        - receivingStatus
+        - receivingStatusAt
+        - openTracking
+        - clickTracking
+        - records
+      properties:
+        id:
+          description: The id of the domain
+          type: string
+        name:
+          description: The name of the domain to send e-mails'
+          type: string
+        createdAt:
+          description: Date at which the object was created (ISO 8601 format)
+          type: string
+          format: date-time
+        status:
+          description: The status for the domain
+          $ref: '#/components/schemas/DomainStatus'
+        region:
+          description: The region of the domain data
+          type: string
+          enum:
+            - eu-west-1
+        statusAt:
+          description: The date of the lastest verification of this record
+          type: string
+          format: date-time
+        sending:
+          description: Whether sending is enabled for the domain
+          type: boolean
+        receiving:
+          description: Whether receiving is enabled for the domain
+          type: boolean
+        sendingStatus:
+          description: The sending status for the domain
+          $ref: '#/components/schemas/DomainSendingStatus'
+        sendingStatusAt:
+          description: The date of the latest sending status change
+          type: string
+          format: date-time
+        receivingStatus:
+          description: The receiving status for the domain
+          $ref: '#/components/schemas/DomainReceivingStatus'
+        receivingStatusAt:
+          description: The date of the latest receiving status change
+          type: string
+          format: date-time
+        openTracking:
+          description: Emit an event for each recipient opens an email their email client
+          type: boolean
+        clickTracking:
+          description: Emit an event for each time the recipient clicks a link in the email
+          type: boolean
+        records:
+          description: The DNS records for your domain.
+          type: array
+          items:
+            type: object
+            required:
+              - name
+              - fullname
+              - recordType
+              - ttl
+              - group
+              - value
+              - status
+              - statusAt
+            properties:
+              name:
+                description: The name of the record.
+                type: string
+              fullname:
+                description: The FQDN of the domain record
+                type: string
+              recordType:
+                description: "The type of the record: \"TXT\", \"MX\" or \"CNAME\""
+                type: string
+                enum:
+                  - TXT
+                  - MX
+                  - CNAME
+              ttl:
+                description: TTL (Time To Live) for this DNS record specifies the duration (in seconds)
+                type: string
+              group:
+                description: "The group of group: \"DKIM\", \"SPF\", \"MX\" or \"DMARC\". It is useful to group the records"
+                type: string
+                enum:
+                  - DKIM
+                  - SPF
+                  - MX
+                  - DMARC
+                  - MX_RECEIVING
+              selector:
+                description: A unique identifier in DKIM record to create CNAME records for verifying domain ownership and enabling email authentication
+                type: string
+              priority:
+                description: Priority in a DNS record, typically used in MX (Mail Exchange) records, specifies the order in which mail servers should be used, with lower values indicating higher priority for email delivery
+                type: string
+              value:
+                description: The value of a DNS record is the data that the record points to
+                type: string
+              status:
+                description: The status of the record
+                $ref: '#/components/schemas/DomainStatus'
+              statusAt:
+                description: The date of the lastest verification of this record
+                type: string
+                format: date-time
     DomainSendingStatus:
       type: string
       enum:
@@ -5169,6 +7159,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         region:
           description: The region of the domain data
           type: string
@@ -5182,6 +7173,26 @@ components:
         - success
         - failed
         - temporary_failure
+    DomainUpdatedEvent:
+      title: domain.updated
+      type: object
+      required:
+        - id
+        - createdAt
+        - type
+        - data
+      properties:
+        id:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        type:
+          type: string
+          enum:
+            - domain.updated
+        data:
+          $ref: '#/components/schemas/DomainEventData'
     EmailBouncedEvent:
       title: email.bounced
       type: object
@@ -5195,6 +7206,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5221,6 +7233,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5247,6 +7260,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5278,6 +7292,7 @@ components:
         expiresAt:
           description: When the URL expires.
           type: string
+          format: date-time
     EmailContentResponse:
       type: object
       required:
@@ -5331,6 +7346,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5357,6 +7373,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5396,8 +7413,10 @@ components:
           type: string
         sentAt:
           type: string
+          format: date-time
         enqueuedAt:
           type: string
+          format: date-time
         domainName:
           type: string
         domainId:
@@ -5473,9 +7492,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         occurredAt:
           description: The date at which the event occurred
           type: string
+          format: date-time
         eventType:
           description: An event
           $ref: '#/components/schemas/EventType'
@@ -5495,6 +7516,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5521,6 +7543,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5547,6 +7570,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5572,6 +7596,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5597,6 +7622,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5618,8 +7644,10 @@ components:
               type: string
             sentAt:
               type: string
+              format: date-time
             enqueuedAt:
               type: string
+              format: date-time
             domainName:
               type: string
             domainId:
@@ -5720,7 +7748,7 @@ components:
                 type: string
             - type: string
         status:
-          description: The status of the email.
+          description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
           $ref: '#/components/schemas/EmailStatus'
         statusReason:
           description: May provide more informations about the status
@@ -5774,9 +7802,17 @@ components:
         scheduledAt:
           description: The date at which the email is scheduled to be sent
           type: string
+          format: date-time
+        templateId:
+          description: The template the email was sent from
+          type: string
+        templateVersionId:
+          description: The template content version the email was sent from
+          type: string
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     EmailScheduledEvent:
       title: email.scheduled
       type: object
@@ -5790,6 +7826,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5806,6 +7843,7 @@ components:
               properties:
                 scheduledAt:
                   type: string
+                  format: date-time
     EmailSendingEvent:
       title: email.sending
       type: object
@@ -5819,6 +7857,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5846,6 +7885,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -5887,14 +7927,16 @@ components:
           description: The subject of the e-mail
           type: string
         status:
-          description: The status of the email.
+          description: The status of the email. See https://nuntly.com/docs/guides/email-status for how it is derived when an email has several recipients.
           $ref: '#/components/schemas/EmailStatus'
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         scheduledAt:
           description: The date at which the email is scheduled to be sent
           type: string
+          format: date-time
     EmailsStatsResponse:
       type: object
       required:
@@ -5905,9 +7947,11 @@ components:
         start:
           description: The start date of the stats range
           type: string
+          format: date
         end:
           description: The end date of the stats range
           type: string
+          format: date
         stats:
           type: array
           items:
@@ -5935,6 +7979,7 @@ components:
               occurredOn:
                 description: The date of the stats
                 type: string
+                format: date
               queued:
                 description: Number of emails queued
                 type: number
@@ -6048,9 +8093,15 @@ components:
         - $ref: "#/components/schemas/MessageAgentTriggeredEvent"
         - $ref: "#/components/schemas/MessageSentEvent"
         - $ref: "#/components/schemas/MessageRejectedEvent"
+        - $ref: "#/components/schemas/DomainCreatedEvent"
+        - $ref: "#/components/schemas/DomainUpdatedEvent"
+        - $ref: "#/components/schemas/DomainDeletedEvent"
       discriminator:
         propertyName: type
         mapping:
+          "domain.created": "#/components/schemas/DomainCreatedEvent"
+          "domain.deleted": "#/components/schemas/DomainDeletedEvent"
+          "domain.updated": "#/components/schemas/DomainUpdatedEvent"
           "email.bounced": "#/components/schemas/EmailBouncedEvent"
           "email.clicked": "#/components/schemas/EmailClickedEvent"
           "email.complained": "#/components/schemas/EmailComplainedEvent"
@@ -6093,6 +8144,9 @@ components:
         - message.agent.triggered
         - message.sent
         - message.rejected
+        - domain.created
+        - domain.updated
+        - domain.deleted
     FailureDetail:
       type: object
       required:
@@ -6183,9 +8237,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         domainId:
           description: The id of the domain.
           type: string
@@ -6234,9 +8290,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         domainId:
           description: The id of the domain.
           type: string
@@ -6279,6 +8337,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -6325,6 +8384,7 @@ components:
         expiresAt:
           description: When the URL expires.
           type: string
+          format: date-time
     MessageContentQuery:
       type: object
       properties:
@@ -6350,6 +8410,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -6369,6 +8430,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -6429,6 +8491,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         inboxId:
           description: The id of the inbox, or null if routed to the default catch-all.
           type:
@@ -6441,7 +8504,7 @@ components:
           description: The email Message-ID header.
           type: string
         from:
-          description: "The sender address (RFC 5322 format, e.g. \"Jane Doe <jane@example.com>\" or \"jane@example.com\")."
+          description: The sender address (RFC 5322 format, e.g. "Jane Doe <jane@example.com>" or "jane@example.com").
           type: string
         to:
           description: The recipient addresses.
@@ -6475,6 +8538,7 @@ components:
         receivedAt:
           description: The original date of the message.
           type: string
+          format: date-time
         status:
           description: The status of the message
           type: string
@@ -6511,6 +8575,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -6530,6 +8595,7 @@ components:
           type: string
         createdAt:
           type: string
+          format: date-time
         type:
           type: string
           enum:
@@ -6576,6 +8642,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         inboxId:
           description: The id of the inbox, or null if routed to the default catch-all.
           type:
@@ -6588,7 +8655,7 @@ components:
           description: The email Message-ID header.
           type: string
         from:
-          description: "The sender address (RFC 5322 format, e.g. \"Jane Doe <jane@example.com>\" or \"jane@example.com\")."
+          description: The sender address (RFC 5322 format, e.g. "Jane Doe <jane@example.com>" or "jane@example.com").
           type: string
         to:
           description: The recipient addresses.
@@ -6622,6 +8689,7 @@ components:
         receivedAt:
           description: The original date of the message.
           type: string
+          format: date-time
         status:
           description: The status of the message
           type: string
@@ -6654,9 +8722,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         name:
           description: The display name of the namespace.
           type: string
@@ -6694,9 +8764,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         name:
           description: The display name of the namespace.
           type: string
@@ -6728,9 +8800,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         name:
           description: The display name of the namespace.
           type: string
@@ -6747,6 +8821,7 @@ components:
       properties:
         openedAt:
           type: string
+          format: date-time
         userAgent:
           type: string
         isBotEvent:
@@ -6849,6 +8924,7 @@ components:
                 resetsAt:
                   description: When the daily window resets (next midnight UTC).
                   type: string
+                  format: date-time
             monthly:
               type: object
               required:
@@ -6897,6 +8973,7 @@ components:
                   type:
                     - string
                     - "null"
+                  format: date-time
     RejectDetail:
       type: object
       required:
@@ -6937,6 +9014,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     SegmentResponse:
       type: object
       required:
@@ -6954,9 +9032,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     SegmentsResponseItem:
       type: object
       required:
@@ -6974,15 +9054,18 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     SendBroadcastRequest:
       type: object
       properties:
         scheduledAt:
           description: When to send. Omit to send immediately.
           type: string
+          format: date-time
     SendBroadcastResponse:
       type: object
       required:
@@ -7079,6 +9162,7 @@ components:
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     Tag:
       type: object
       required:
@@ -7097,6 +9181,7 @@ components:
         - id
         - name
         - status
+        - type
         - createdAt
         - updatedAt
       properties:
@@ -7112,18 +9197,30 @@ components:
           enum:
             - draft
             - published
+        type:
+          description: What the template is sent as.
+          type: string
+          enum:
+            - transactional
+            - broadcast
+        alias:
+          description: A unique name within the organization, usable in place of the template id.
+          type: string
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     TemplatesResponseItem:
       type: object
       required:
         - id
         - name
         - status
+        - type
         - createdAt
         - updatedAt
       properties:
@@ -7139,12 +9236,23 @@ components:
           enum:
             - draft
             - published
+        type:
+          description: What the template is sent as.
+          type: string
+          enum:
+            - transactional
+            - broadcast
+        alias:
+          description: A unique name within the organization, usable in place of the template id.
+          type: string
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     TemplateVersionContentResponse:
       type: object
       required:
@@ -7169,6 +9277,7 @@ components:
                 expiresAt:
                   description: When the URL expires.
                   type: string
+                  format: date-time
             - type: object
               required:
                 - status
@@ -7203,6 +9312,7 @@ components:
                 expiresAt:
                   description: When the URL expires.
                   type: string
+                  format: date-time
             - type: object
               required:
                 - status
@@ -7258,12 +9368,15 @@ components:
         publishedAt:
           description: Date at which this version was published.
           type: string
+          format: date-time
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         variables:
           description: The declared variables.
           type: array
@@ -7296,12 +9409,15 @@ components:
         publishedAt:
           description: Date at which this version was published.
           type: string
+          format: date-time
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         variables:
           description: The declared variables.
           type: array
@@ -7331,6 +9447,7 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         threadId:
           description: The id of the thread.
           type: string
@@ -7338,7 +9455,7 @@ components:
           description: The email Message-ID header.
           type: string
         from:
-          description: "The sender address (RFC 5322 format, e.g. \"Jane Doe <jane@example.com>\" or \"jane@example.com\")."
+          description: The sender address (RFC 5322 format, e.g. "Jane Doe <jane@example.com>" or "jane@example.com").
           type: string
         to:
           description: The recipient addresses.
@@ -7372,6 +9489,7 @@ components:
         receivedAt:
           description: The original date of the message.
           type: string
+          format: date-time
         status:
           description: The status of the message
           type: string
@@ -7408,9 +9526,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         domainId:
           description: The id of the domain.
           type:
@@ -7428,6 +9548,7 @@ components:
         lastMessageAt:
           description: The timestamp of the most recent message.
           type: string
+          format: date-time
         messageCount:
           description: The number of messages in the thread.
           type: number
@@ -7473,9 +9594,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
         domainId:
           description: The id of the domain.
           type:
@@ -7493,6 +9616,7 @@ components:
         lastMessageAt:
           description: The timestamp of the most recent message.
           type: string
+          format: date-time
         messageCount:
           description: The number of messages in the thread.
           type: number
@@ -7526,9 +9650,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     TopicResponse:
       type: object
       required:
@@ -7546,9 +9672,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     TopicsResponseItem:
       type: object
       required:
@@ -7566,9 +9694,11 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
         updatedAt:
           description: Date at which the object was updated (ISO 8601 format)
           type: string
+          format: date-time
     UpdateApiKeyRequest:
       type: object
       properties:
@@ -7756,6 +9886,11 @@ components:
         name:
           description: A name for the template, shown only to your team.
           type: string
+        alias:
+          description: Set to null to remove the alias.
+          type:
+            - string
+            - "null"
     UpdateThreadRequest:
       type: object
       properties:
@@ -7789,7 +9924,7 @@ components:
           description: The name of the webhook
           type: string
         endpointUrl:
-          description: The endpoint URL of the webhook
+          description: The endpoint URL of the webhook. Must be an `https://` URL whose hostname contains a dot.
           type: string
         events:
           description: The event types to subscribe to
@@ -7855,9 +9990,15 @@ components:
         - $ref: "#/components/schemas/MessageAgentTriggeredEvent"
         - $ref: "#/components/schemas/MessageSentEvent"
         - $ref: "#/components/schemas/MessageRejectedEvent"
+        - $ref: "#/components/schemas/DomainCreatedEvent"
+        - $ref: "#/components/schemas/DomainUpdatedEvent"
+        - $ref: "#/components/schemas/DomainDeletedEvent"
       discriminator:
         propertyName: type
         mapping:
+          "domain.created": "#/components/schemas/DomainCreatedEvent"
+          "domain.deleted": "#/components/schemas/DomainDeletedEvent"
+          "domain.updated": "#/components/schemas/DomainUpdatedEvent"
           "email.bounced": "#/components/schemas/EmailBouncedEvent"
           "email.clicked": "#/components/schemas/EmailClickedEvent"
           "email.complained": "#/components/schemas/EmailComplainedEvent"
@@ -7889,6 +10030,7 @@ components:
           type: string
         deliveredAt:
           type: string
+          format: date-time
         code:
           type: string
         status:
@@ -7925,6 +10067,7 @@ components:
         successfulAt:
           description: The timestamp when the event was successfully delivered to the endpoint
           type: string
+          format: date-time
         data:
           type: object
           additionalProperties: true
@@ -7952,6 +10095,9 @@ components:
         - message.agent.triggered
         - message.sent
         - message.rejected
+        - domain.created
+        - domain.updated
+        - domain.deleted
     WebhookResponse:
       type: object
       required:
@@ -7997,9 +10143,11 @@ components:
           type:
             - string
             - "null"
+          format: date-time
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
     WebhooksResponseItem:
       type: object
       required:
@@ -8040,6 +10188,7 @@ components:
           type:
             - string
             - "null"
+          format: date-time
         events:
           description: The event types to subscribe to
           type: array
@@ -8048,3 +10197,4 @@ components:
         createdAt:
           description: Date at which the object was created (ISO 8601 format)
           type: string
+          format: date-time
