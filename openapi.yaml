@@ -5039,6 +5039,7 @@ components:
             - CustomTimeoutExceeded
             - ContentRejected
             - AttachmentRejected
+            - AutoReply
         bouncedRecipients:
           type: array
           items:
