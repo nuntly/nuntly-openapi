@@ -6042,6 +6042,89 @@ paths:
             var response = nuntly.templates().update("tpl_01kabn43yqyxn2bx4ve84mczd3", UpdateTemplateRequest.builder()
                 .name("Welcome email")
                 .build());
+  /templates/{templateId}/render:
+    post:
+      summary: Render Template
+      description: Renders content for a template with sample values, without storing it, and lists every refusal a version with that content would get. Use made-up sample values.
+      operationId: render-template
+      x-mint:
+        href: /api-reference/templates/render-template
+      tags:
+        - Templates
+      parameters:
+        - name: templateId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenderTemplateRequest"
+      responses:
+        "200":
+          description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/RenderTemplateResponse"
+                required:
+                  - data
+                additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          description: An error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      x-codeSamples:
+        - lang: cURL
+          source: |-
+            curl -X POST 'https://api.nuntly.com/templates/tpl_01kabn43yqyxn2bx4ve84mczd3/render' \
+              -H 'Authorization: Bearer ntly_xxx' \
+              -H 'Content-Type: application/json' \
+              -d '{"subject":"Verify your email address","html":"<h1>Welcome</h1><p>Thank you for signing up! Please verify your email address.</p>","text":"Thank you for signing up! Please verify your email address."}'
+        - lang: JavaScript
+          source: |-
+            import { Nuntly } from '@nuntly/sdk';
+
+            const client = new Nuntly({
+              apiKey: process.env['NUNTLY_API_KEY'],
+            });
+
+            const response = await client.templates.render('tpl_01kabn43yqyxn2bx4ve84mczd3', {
+              subject: 'Verify your email address',
+              html: '<h1>Welcome</h1><p>Thank you for signing up! Please verify your email address.</p>',
+              text: 'Thank you for signing up! Please verify your email address.',
+            });
+        - lang: Java
+          source: |-
+            import com.nuntly.sdk.Nuntly;
+            import com.nuntly.sdk.ClientOptions;
+            import com.nuntly.sdk.models.*;
+
+            var nuntly = Nuntly.create(ClientOptions.builder()
+                .apiKey(System.getenv("NUNTLY_API_KEY"))
+                .build());
+
+            var response = nuntly.templates().render("tpl_01kabn43yqyxn2bx4ve84mczd3", RenderTemplateRequest.builder()
+                .subject("Verify your email address")
+                .html("<h1>Welcome</h1><p>Thank you for signing up! Please verify your email address.</p>")
+                .text("Thank you for signing up! Please verify your email address.")
+                .build());
   /templates/{templateId}/versions:
     post:
       summary: Create Template Version
@@ -12445,6 +12528,82 @@ components:
       properties:
         reason:
           type: string
+    RenderTemplateRequest:
+      type: object
+      required:
+        - subject
+        - html
+      properties:
+        subject:
+          type: string
+          examples:
+            - Verify your email address
+        html:
+          type: string
+          examples:
+            - <h1>Welcome</h1><p>Thank you for signing up! Please verify your email address.</p>
+        text:
+          description: The plain-text body.
+          type: string
+          examples:
+            - Thank you for signing up! Please verify your email address.
+        variables:
+          description: Variables the content may reference. More than 20 are listed as refusals; more than 100 make the request malformed.
+          type: array
+          items:
+            $ref: '#/components/schemas/VariableDeclaration'
+        sample:
+          description: Made-up values to render the content with. Never stored.
+          type: object
+          properties:
+            variables:
+              description: Sample values keyed by declared variable name. Null means no sample for that name.
+              type: object
+              additionalProperties:
+                oneOf:
+                  - anyOf:
+                      - type: string
+                      - type: number
+                      - type: boolean
+                  - type: "null"
+            contact:
+              description: Sample contact property values keyed by property name, `email` for the recipient address. Read for a broadcast template only. Null means no sample for that name.
+              type: object
+              additionalProperties:
+                oneOf:
+                  - anyOf:
+                      - type: string
+                      - type: number
+                  - type: "null"
+    RenderTemplateResponse:
+      type: object
+      required:
+        - refusals
+        - refusalsTruncated
+      properties:
+        subject:
+          description: The rendered subject. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+          examples:
+            - Verify your email address
+        html:
+          description: The rendered HTML body. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+          examples:
+            - <h1>Welcome</h1><p>Thank you for signing up! Please verify your email address.</p>
+        text:
+          description: The rendered plain-text body, present only when a text body was submitted. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+          examples:
+            - Thank you for signing up! Please verify your email address.
+        refusals:
+          description: Every refusal the content would get, in order, at most 100. Empty when the content passes every check.
+          type: array
+          items:
+            $ref: '#/components/schemas/TemplateRenderRefusal'
+        refusalsTruncated:
+          description: True when the refusal list was cut at 100 entries.
+          type: boolean
     ReplyMessageRequest:
       type: object
       properties:
@@ -12683,6 +12842,49 @@ components:
           type: string
           examples:
             - transactional
+    TemplateRenderRefusal:
+      type: object
+      required:
+        - code
+        - title
+      properties:
+        code:
+          description: The refusal code.
+          type: string
+          enum:
+            - template_version_variable_limit_reached
+            - template_version_variable_name_invalid
+            - template_version_variable_duplicate
+            - template_version_variable_default_type_mismatch
+            - template_version_variable_default_too_large
+            - template_version_subject_empty
+            - template_version_html_empty
+            - template_version_placeholder_unsupported
+            - template_version_unsubscribe_placeholder_missing
+            - template_version_too_large
+            - template_version_too_many_properties
+            - template_version_undeclared_variable
+            - template_version_undefined_property
+            - template_version_rendered_too_large
+        title:
+          description: A short, human-readable summary of the refusal.
+          type: string
+        part:
+          description: The part of the content the refusal applies to.
+          type: string
+          enum:
+            - subject
+            - html
+            - text
+        token:
+          description: The construct as written in the content.
+          type: string
+        name:
+          description: The variable or contact property name the refusal applies to.
+          type: string
+        limit:
+          description: The limit the content exceeds.
+          type: number
     TemplateResponse:
       type: object
       required:
