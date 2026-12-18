@@ -3686,7 +3686,7 @@ paths:
   /templates/{templateId}/versions:
     post:
       summary: Create Template Version
-      description: "Writes new content for a template as a draft version: subject, HTML, optional text and the variables it uses. Publish it when it is ready."
+      description: Creates a draft version of a template from a subject, HTML, optional text and variables. Unchanged content returns the latest version instead.
       operationId: create-template-version
       tags:
         - Templates
