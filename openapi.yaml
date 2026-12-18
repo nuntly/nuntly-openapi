@@ -3683,6 +3683,52 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /templates/{templateId}/render:
+    post:
+      summary: Render Template
+      description: Renders content for a template with sample values, without storing it, and lists every refusal a version with that content would get. Use made-up sample values.
+      operationId: render-template
+      tags:
+        - Templates
+      parameters:
+        - name: templateId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenderTemplateRequest"
+      responses:
+        "200":
+          description: Successful response.
+          headers:
+            ratelimit-limit:
+              $ref: "#/components/headers/RateLimitLimit"
+            ratelimit-remaining:
+              $ref: "#/components/headers/RateLimitRemaining"
+            ratelimit-reset:
+              $ref: "#/components/headers/RateLimitReset"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/RenderTemplateResponse"
+                required:
+                  - data
+                additionalProperties: false
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          description: An error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /templates/{templateId}/versions:
     post:
       summary: Create Template Version
@@ -8982,6 +9028,70 @@ components:
       properties:
         reason:
           type: string
+    RenderTemplateRequest:
+      type: object
+      required:
+        - subject
+        - html
+      properties:
+        subject:
+          type: string
+        html:
+          type: string
+        text:
+          description: The plain-text body.
+          type: string
+        variables:
+          description: Variables the content may reference. More than 20 are listed as refusals; more than 100 make the request malformed.
+          type: array
+          items:
+            $ref: '#/components/schemas/VariableDeclaration'
+        sample:
+          description: Made-up values to render the content with. Never stored.
+          type: object
+          properties:
+            variables:
+              description: Sample values keyed by declared variable name. Null means no sample for that name.
+              type: object
+              additionalProperties:
+                oneOf:
+                  - anyOf:
+                      - type: string
+                      - type: number
+                      - type: boolean
+                  - type: "null"
+            contact:
+              description: Sample contact property values keyed by property name, `email` for the recipient address. Read for a broadcast template only. Null means no sample for that name.
+              type: object
+              additionalProperties:
+                oneOf:
+                  - anyOf:
+                      - type: string
+                      - type: number
+                  - type: "null"
+    RenderTemplateResponse:
+      type: object
+      required:
+        - refusals
+        - refusalsTruncated
+      properties:
+        subject:
+          description: The rendered subject. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+        html:
+          description: The rendered HTML body. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+        text:
+          description: The rendered plain-text body, present only when a text body was submitted. Absent when nothing was rendered or this part could not be rendered.
+          type: string
+        refusals:
+          description: Every refusal the content would get, in order, at most 100. Empty when the content passes every check.
+          type: array
+          items:
+            $ref: '#/components/schemas/TemplateRenderRefusal'
+        refusalsTruncated:
+          description: True when the refusal list was cut at 100 entries.
+          type: boolean
     ReplyMessageRequest:
       type: object
       properties:
@@ -9176,6 +9286,49 @@ components:
         value:
           description: The tag to add to the email
           type: string
+    TemplateRenderRefusal:
+      type: object
+      required:
+        - code
+        - title
+      properties:
+        code:
+          description: The refusal code.
+          type: string
+          enum:
+            - template_version_variable_limit_reached
+            - template_version_variable_name_invalid
+            - template_version_variable_duplicate
+            - template_version_variable_default_type_mismatch
+            - template_version_variable_default_too_large
+            - template_version_subject_empty
+            - template_version_html_empty
+            - template_version_placeholder_unsupported
+            - template_version_unsubscribe_placeholder_missing
+            - template_version_too_large
+            - template_version_too_many_properties
+            - template_version_undeclared_variable
+            - template_version_undefined_property
+            - template_version_rendered_too_large
+        title:
+          description: A short, human-readable summary of the refusal.
+          type: string
+        part:
+          description: The part of the content the refusal applies to.
+          type: string
+          enum:
+            - subject
+            - html
+            - text
+        token:
+          description: The construct as written in the content.
+          type: string
+        name:
+          description: The variable or contact property name the refusal applies to.
+          type: string
+        limit:
+          description: The limit the content exceeds.
+          type: number
     TemplateResponse:
       type: object
       required:
